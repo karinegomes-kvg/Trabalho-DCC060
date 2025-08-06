@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestão de Livros - Sistema de Biblioteca</title>
+  <style>
+    body { font-family: sans-serif; margin: 2em; background-color: #f4f7f6; }
+    h1, h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; }
+    form { margin-top: 2em; border: 1px solid #ccc; padding: 1.5em; border-radius: 8px; max-width: 500px; background-color: #fff; }
+    input, select, button { display: block; margin-bottom: 1em; width: 95%; padding: 10px; border-radius: 4px; border: 1px solid #ccc; font-size: 1em; }
+    label { display: block; margin-top: 1em; margin-bottom: 0.5em; font-weight: bold; }
+    button[type="submit"] { padding: 10px 15px; cursor: pointer; background-color: #007bff; color: white; border: none; }
+    
+    nav { 
+      display: flex; 
+      justify-content: space-between; 
+      align-items: center; 
+      margin-bottom: 2em; 
+    }
+    nav a { 
+      text-decoration: none; 
+      color: #007bff; 
+      font-weight: bold; 
+    }
+    nav a:hover { 
+      text-decoration: underline; 
+    }
+    #logout-button {
+      background-color: #dc3545;
+      cursor: pointer;
+      padding: 8px 15px;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 0.9em;
+      width: auto;
+      height: fit-content;
+    }
+</style>
+</head>
+<body>
+
+  <nav>
+    <div>
+        <a href="index.html">← Voltar para o Painel Principal</a>
+    </div>
+    <button id="logout-button">Sair</button>
+  </nav>
+
+  <h1>Adicionar Novo Livro ao Acervo</h1>
+  
+  <form id="form-livro">
+    <label for="titulo">Título do Livro:</label>
+    <input type="text" id="titulo" placeholder="Ex: O Senhor dos Anéis" required>
+    
+    <label for="ano_publicacao">Ano de Publicação:</label>
+    <input type="number" id="ano_publicacao" placeholder="Ex: 1954">
+    
+    <label for="isbn">ISBN:</label>
+    <input type="text" id="isbn" placeholder="Ex: 978-0-618-64015-7" required>
+    
+    <label for="select-genero">Gênero:</label>
+    <select id="select-genero" required>
+      <option value="" disabled selected>Selecione um Gênero...</option>
+    </select>
+    
+    <label for="select-editora">Editora:</label>
+    <select id="select-editora" required>
+      <option value="" disabled selected>Selecione uma Editora...</option>
+    </select>
+    
+    <button type="submit">Salvar Livro</button>
+  </form>
+
+  <script src="livros.js"></script>
+  <script>
+  const logoutButton = document.getElementById('logout-button');
+  if (logoutButton) {
+    logoutButton.addEventListener('click', () => {
+      localStorage.removeItem('token');
+      window.location.href = 'login.html?status=logout';
+    });
+  }
+</script>
+</body>
+</html>

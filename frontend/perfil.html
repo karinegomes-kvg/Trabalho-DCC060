@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu Perfil - Sistema de Biblioteca</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: sans-serif; margin: 0; background-color: #f4f7f6; color: #333; }
+    .container { max-width: 800px; margin: 2em auto; padding: 2em; background-color: #ffffff; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2em; padding: 0 2em; border-bottom: 1px solid #eee; padding-bottom: 1em; }
+    nav a { text-decoration: none; color: #007bff; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    #logout-button { background-color: #dc3545; cursor: pointer; padding: 8px 15px; color: white; border: none; border-radius: 4px; font-size: 0.9em; }
+    h1, h2 { border-bottom: 1px solid #e0e0e0; padding-bottom: 10px; margin-bottom: 1em; color: #2c3e50; }
+    #info-usuario p { line-height: 1.6; font-size: 1.1em; }
+    #info-usuario span { font-weight: normal; color: #555; }
+    #multas-pendentes { background-color: #fff8e1; border-left: 5px solid #ffc107; padding: 1em; border-radius: 4px; }
+    #multas-pendentes p { margin-top: 0; font-weight: bold; font-size: 1.2em; }
+    #multas-lista { padding-left: 20px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1em; }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+    th { background-color: #f2f2f2; }
+    tbody tr:nth-child(even) { background-color: #f9f9f9; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html">← Voltar para o Painel Principal</a>
+    <button id="logout-button">Sair</button>
+  </nav>
+
+  <div class="container">
+    <h1>Meu Perfil</h1>
+    <div id="info-usuario">
+      <p><strong>Nome:</strong> <span id="usuario-nome">Carregando...</span></p>
+      <p><strong>Email:</strong> <span id="usuario-email"></span></p>
+      <p><strong>Tipo:</strong> <span id="usuario-tipo"></span></p>
+    </div>
+    <hr>
+    <h2>Minhas Multas Pendentes</h2>
+    <div id="multas-pendentes">
+      <p>Valor Total Devido: R$ <span id="multas-total">0.00</span></p>
+      <ul id="multas-lista">
+      </ul>
+    </div>
+    <hr>
+    <h2>Meu Histórico de Empréstimos</h2>
+    <table id="historico-emprestimos">
+      <thead>
+        <tr>
+          <th>Título do Livro</th>
+          <th>Data do Empréstimo</th>
+          <th>Devolução Prevista</th>
+          <th>Data da Devolução</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  
+  <script src="perfil.js"></script>
+  <script>
+  const logoutButton = document.getElementById('logout-button');
+  if (logoutButton) {
+    logoutButton.addEventListener('click', () => {
+      localStorage.removeItem('token');
+      window.location.href = 'login.html?status=logout';
+    });
+  }
+</script>
+</body>
+</html>

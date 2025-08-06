@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Principal - Sistema de Biblioteca</title>
+  <style>
+    body { font-family: sans-serif; margin: 2em; background-color: #f4f7f6; }
+    h1, h2 { border-bottom: 2px solid #eee; padding-bottom: 10px; }
+    table { border-collapse: collapse; width: 100%; margin-top: 1em; background-color: #fff; }
+    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+    th { background-color: #f2f2f2; }
+    nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2em; }
+    nav ul { list-style-type: none; padding: 0; margin: 0; }
+    nav li { display: inline-block; margin-right: 10px; }
+    nav a { text-decoration: none; color: #007bff; font-weight: bold; }
+    nav a:hover { text-decoration: underline; }
+    #logout-button { background-color: #dc3545; cursor: pointer; padding: 8px 15px; color: white; border: none; border-radius: 4px; font-size: 0.9em; }
+    .area-pesquisa { background-color: #fff; border: 1px solid #eee; border-radius: 8px; padding: 1.5em; margin-bottom: 2em; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+    .area-pesquisa input, .area-pesquisa select, .area-pesquisa button { padding: 10px; margin-right: 10px; border-radius: 4px; border: 1px solid #ccc; font-size: 1em; }
+    .area-pesquisa button { cursor: pointer; background-color: #007bff; color: white; border: none; }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div>
+      <h1>Painel de Controle</h1>
+      <ul>
+        <li><a href="perfil.html">Meu Perfil</a></li>
+        <li class="admin-only" style="display: none;">
+          <a href="livros.html">Adicionar Livro</a> | 
+          <a href="devolucao.html">Registrar Devolução</a> |
+          <a href="multas.html">Gerenciar Multas</a>
+        </li>
+      </ul>
+    </div>
+    <button id="logout-button">Sair</button>
+  </nav>
+
+  <section class="area-pesquisa">
+    <h2>Pesquisar no Acervo</h2>
+    <form id="form-pesquisa">
+      <input type="text" id="termo-pesquisa" placeholder="Digite para buscar..." required>
+      <select id="tipo-pesquisa">
+        <option value="titulo">Buscar por Título</option>
+        <option value="autor">Buscar por Autor</option>
+        <option value="genero">Buscar por Gênero</option>
+      </select>
+      <button type="submit">Pesquisar</button>
+    </form>
+  </section>
+
+  <h2>Acervo de Livros</h2>
+  <table id="tabela-livros">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Título</th>
+        <th>Gênero</th>
+        <th>Editora</th>
+        <th>ISBN</th>
+      </tr>
+    </thead>
+    <tbody>
+      </tbody>
+  </table>
+
+  <script src="script.js"></script>
+  
+  <script>
+    const logoutButton = document.getElementById('logout-button');
+    if (logoutButton) {
+      logoutButton.addEventListener('click', () => {
+        localStorage.removeItem('token');
+        window.location.href = 'login.html?status=logout';
+      });
+    }
+  </script>
+
+</body>
+</html>
